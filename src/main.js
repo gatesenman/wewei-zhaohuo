@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, session, webContents, dialog, Menu, clipboard, shell, nativeTheme } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { readJSON: readJSONFile, writeJSON: writeJSONFile, dataFile } = require('./io');
 
 const UA = {
   desktop: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
@@ -16,9 +17,10 @@ if (process.env.WW_USERDATA) app.setPath('userData', process.env.WW_USERDATA);
 const DEFAULTS = require('./defaults.json');
 const { Extractor } = require('./extract');
 const extractor = new Extractor();
-const f = n => path.join(app.getPath('userData'), n);
-const readJSON = (n, d) => { try { return JSON.parse(fs.readFileSync(f(n), 'utf8')); } catch { return d; } };
-const writeJSON = (n, v) => fs.writeFileSync(f(n), JSON.stringify(v, null, 2));
+const dataRoot = () => app.getPath('userData');
+const f = n => dataFile(dataRoot(), n);
+const readJSON = (n, d) => readJSONFile(dataRoot(), n, d);
+const writeJSON = (n, v) => writeJSONFile(dataRoot(), n, v);
 
 let platforms = [];
 function loadPlatforms() {
