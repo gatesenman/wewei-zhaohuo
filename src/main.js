@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, session, webContents, dialog, Menu, clipboa
 const path = require('path');
 const fs = require('fs');
 const { readJSON: readJSONFile, writeJSON: writeJSONFile, dataFile } = require('./io');
+const { assertHttpUrl, isHttpUrl } = require('./urls');
 
 const UA = {
   desktop: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
@@ -169,7 +170,7 @@ ipcMain.handle('image:upload', async (_e, wcId, filePath, id) => {
 });
 // 自定义平台：自动抓取官网图标（优先 apple-touch-icon / 高分辨率 icon，回退 favicon.ico）
 const { net, nativeImage } = require('electron');
-async function fetchBuf(u) { const r = await net.fetch(u, { headers: { 'User-Agent': UA.desktop } }); if (!r.ok) throw new Error(r.status); return { buf: Buffer.from(await r.arrayBuffer()), type: r.headers.get('content-type') || '' }; }
+async function fetchBuf(u) { u = assertHttpUrl(u); const r = await net.fetch(u, { headers: { 'User-Agent': UA.desktop } }); if (!r.ok) throw new Error(r.status); return { buf: Buffer.from(await r.arrayBuffer()), type: r.headers.get('content-type') || '' }; }
 ipcMain.handle('favicon:fetch', async (_e, home) => {
   const cands = [];
   try {
@@ -201,7 +202,7 @@ ipcMain.handle('logo:pick', async () => {
   if (img.isEmpty()) return 'data:image/svg+xml;base64,' + fs.readFileSync(r.filePaths[0]).toString('base64');
   if (img.getSize().width > 128) img = img.resize({ width: 128, height: 128, quality: 'best' }); return img.toDataURL();
 });
-ipcMain.handle('open:external', (_e, u) => shell.openExternal(u));
+ipcMain.handle('open:external', (_e, u) => { if (!isHttpUrl(u)) throw new Error('只能打开 http(s) 链接'); return shell.openExternal(u); });
 ipcMain.handle('clipboard:write', (_e, t) => clipboard.writeText(t));
 
 ipcMain.handle('ua', () => UA);
@@ -278,6 +279,7 @@ ipcMain.on('app:version', e => { e.returnValue = app.getVersion(); });
 /* ---------- v3.1：以商品图找同款 / 预热 ---------- */
 ipcMain.handle('image:fromUrl', async (_e, url, partition) => {
   try {
+    url = assertHttpUrl(url);
     const ses = partition ? session.fromPartition(partition) : session.defaultSession;
     const r = await ses.fetch(url, { headers: { Referer: new URL(url).origin + '/' } });
     if (!r.ok) return null;

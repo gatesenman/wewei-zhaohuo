@@ -17,3 +17,14 @@ test('writeJSON is atomic, confined, and owner-readable only', () => {
   assert.equal(dataFile(dir, 'a/../settings.json'), path.resolve(dir, 'settings.json'));
   assert.ok(!fs.existsSync(path.join(path.dirname(dir), 'escape.json')));
 });
+
+const { assertHttpUrl, isHttpUrl } = require('../src/urls');
+
+test('assertHttpUrl and isHttpUrl reject file and javascript URLs', () => {
+  assert.equal(assertHttpUrl(' https://www.1688.com/s?q=x '), 'https://www.1688.com/s?q=x');
+  assert.equal(isHttpUrl('http://127.0.0.1:8080/'), true);
+  for (const bad of ['file:///etc/passwd', 'javascript:alert(1)', 'data:text/html,hi', '', 'ftp://example.com']) {
+    assert.equal(isHttpUrl(bad), false, bad);
+    assert.throws(() => assertHttpUrl(bad), /http|格式|不能为空/i, bad);
+  }
+});
