@@ -1,7 +1,7 @@
 const { app, BrowserWindow, ipcMain, session, webContents, dialog, Menu, clipboard, shell, nativeTheme } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { readJSON: readJSONFile, writeJSON: writeJSONFile, dataFile } = require('./io');
+const { readJSON: readJSONFile, writeJSON: writeJSONFile, dataFile, safeTempImage } = require('./io');
 const { assertHttpUrl, isHttpUrl } = require('./urls');
 
 const UA = {
@@ -127,7 +127,7 @@ ipcMain.handle('image:pick', async () => {
   const r = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: '图片', extensions: ['jpg', 'jpeg', 'png', 'webp', 'bmp', 'gif'] }] });
   return r.canceled ? null : r.filePaths[0];
 });
-ipcMain.handle('image:saveBuffer', (_e, buf, ext) => { const p = path.join(app.getPath('temp'), `weiwei-img-${Date.now()}.${ext || 'png'}`); fs.writeFileSync(p, Buffer.from(buf)); return p; });
+ipcMain.handle('image:saveBuffer', (_e, buf, ext) => { const p = safeTempImage(app.getPath('temp'), 'weiwei-img', ext); fs.writeFileSync(p, Buffer.from(buf)); return p; });
 ipcMain.handle('image:clipboard', () => {
   const img = clipboard.readImage(); if (img.isEmpty()) return null;
   const p = path.join(app.getPath('temp'), `weiwei-clip-${Date.now()}.png`); fs.writeFileSync(p, img.toPNG()); return p;

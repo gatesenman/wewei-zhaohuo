@@ -28,3 +28,14 @@ test('assertHttpUrl and isHttpUrl reject file and javascript URLs', () => {
     assert.throws(() => assertHttpUrl(bad), /http|格式|不能为空/i, bad);
   }
 });
+
+const { safeTempImage } = require('../src/io');
+
+test('safeTempImage keeps extensions inside the temp directory', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wewei-tmp-'));
+  const ok = safeTempImage(dir, 'weiwei-img', 'PNG');
+  assert.equal(path.dirname(ok), path.resolve(dir));
+  assert.match(ok, /weiwei-img-\d+\.png$/);
+  assert.throws(() => safeTempImage(dir, 'weiwei-img', '../../evil.exe'), /不支持的图片类型/);
+  assert.throws(() => safeTempImage(dir, 'weiwei-img', 'png/../../x'), /不支持的图片类型/);
+});
