@@ -54,3 +54,12 @@ test('assertPlatformUrls rejects file and javascript platform links', () => {
   assert.throws(() => assertPlatformUrls({ id: 'x', home: 'https://ok.com', search: 'javascript:{q}' }), /http|格式/i);
   assert.throws(() => assertPlatformUrls({ id: 'x', home: 'https://ok.com', imageSearch: { url: 'file://x' } }), /http|格式/i);
 });
+
+const { assertExtractJob } = require('../src/urls');
+
+test('assertExtractJob refuses to load a non-http search page', () => {
+  assert.deepEqual(assertExtractJob({ id: 'pdd', url: 'https://mobile.yangkeduo.com/search?q=1' }).id, 'pdd');
+  assert.throws(() => assertExtractJob({ id: 'x', url: 'file:///etc/passwd' }), /http|格式/i);
+  assert.throws(() => assertExtractJob({ id: 'x', url: 'javascript:alert(1)' }), /http|格式/i);
+  assert.throws(() => assertExtractJob(null), /任务无效/);
+});

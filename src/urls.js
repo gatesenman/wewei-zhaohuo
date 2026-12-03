@@ -38,4 +38,10 @@ function assertPlatformUrls(p) {
   return p;
 }
 
-module.exports = { assertHttpUrl, isHttpUrl, assertPlatformUrls, PLATFORM_URL_KEYS };
+function assertExtractJob(job) {
+  if (!job || typeof job !== 'object') throw new Error('任务无效');
+  assertHttpUrl(job.url);
+  return job;
+}
+
+module.exports = { assertHttpUrl, isHttpUrl, assertPlatformUrls, assertExtractJob, PLATFORM_URL_KEYS };

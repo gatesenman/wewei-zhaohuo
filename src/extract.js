@@ -1,5 +1,6 @@
 // 维维找货 · 商品提取引擎：隐藏窗口加载平台搜索页 → 提取商品 → 返回结构化结果
 const { BrowserWindow, session } = require('electron');
+const { assertExtractJob } = require('./urls');
 
 // 通用启发式提取脚本（在页面内执行）。cfg 为平台可选的 CSS 选择器配置。
 const EXTRACT_FN = function (cfg, limit) {
@@ -97,6 +98,7 @@ class Extractor {
   }
   // job: { id, url, partition, ua, mobile, extractor, limit, timeout, upload: {file, trigger, triggerText} }
   async run(job, onStage) {
+    assertExtractJob(job);
     await this.slot();
     const hard = (job.hardTimeout || 60000) + (job.upload ? 60000 : 0);
     const key = job.id + (job.mobile ? ':m' : ':d');
@@ -152,6 +154,7 @@ class Extractor {
   async warm(jobs) {
     for (const j of jobs) {
       const key = j.id + (j.mobile ? ':m' : ':d'); if (this.wins.has(key) || this.running >= 2) continue;
+      assertExtractJob(j);
       const w = this.win(key, j.partition, j.ua, j.mobile); w.webContents.setUserAgent(j.ua);
       await within(w.webContents.loadURL(j.url).catch(() => {}), 15000);
     }
