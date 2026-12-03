@@ -39,3 +39,18 @@ test('safeTempImage keeps extensions inside the temp directory', () => {
   assert.throws(() => safeTempImage(dir, 'weiwei-img', '../../evil.exe'), /不支持的图片类型/);
   assert.throws(() => safeTempImage(dir, 'weiwei-img', 'png/../../x'), /不支持的图片类型/);
 });
+
+const { assertPlatformUrls } = require('../src/urls');
+
+test('assertPlatformUrls rejects file and javascript platform links', () => {
+  const ok = assertPlatformUrls({
+    id: 'demo',
+    home: 'https://example.com/',
+    search: 'https://example.com/s?q={q}',
+    login: 'https://example.com/login',
+  });
+  assert.equal(ok.home, 'https://example.com/');
+  assert.throws(() => assertPlatformUrls({ id: 'x', home: 'file:///etc/passwd' }), /http|格式/i);
+  assert.throws(() => assertPlatformUrls({ id: 'x', home: 'https://ok.com', search: 'javascript:{q}' }), /http|格式/i);
+  assert.throws(() => assertPlatformUrls({ id: 'x', home: 'https://ok.com', imageSearch: { url: 'file://x' } }), /http|格式/i);
+});

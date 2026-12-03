@@ -2,7 +2,7 @@ const { app, BrowserWindow, ipcMain, session, webContents, dialog, Menu, clipboa
 const path = require('path');
 const fs = require('fs');
 const { readJSON: readJSONFile, writeJSON: writeJSONFile, dataFile, safeTempImage } = require('./io');
-const { assertHttpUrl, isHttpUrl } = require('./urls');
+const { assertHttpUrl, isHttpUrl, assertPlatformUrls } = require('./urls');
 
 const UA = {
   desktop: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
@@ -94,6 +94,8 @@ ipcMain.handle('settings:set', (_e, s) => { writeJSON('settings.json', s); nativ
 ipcMain.handle('platforms:get', () => platforms);
 ipcMain.handle('platforms:defaults', () => DEFAULTS);
 ipcMain.handle('platforms:set', (_e, list) => {
+  if (!Array.isArray(list)) throw new Error('平台列表无效');
+  for (const p of list) assertPlatformUrls(p);
   const del = readJSON('deleted.json', []);
   for (const d of DEFAULTS) if (!list.find(p => p.id === d.id) && !del.includes(d.id)) del.push(d.id);
   writeJSON('deleted.json', del.filter(id => !list.find(p => p.id === id)));
