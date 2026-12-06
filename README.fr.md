@@ -21,8 +21,6 @@ npm start
 ```
 
 - [Étude des grappes industrielles](产业带研究.md)
-- [Relecture de l'IU 3.4](ui-review-3.4.md)
-
 Les signalements et les demandes d'intégration sont les bienvenus. Voir [CONTRIBUTING.md](CONTRIBUTING.md). Signalez les vulnérabilités en privé via [SECURITY.md](SECURITY.md). Ce projet suit [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 Aucun fichier LICENSE n'est inclus dans ce dépôt ; la licence n'est pas spécifiée.

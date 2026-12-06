@@ -21,8 +21,6 @@ npm start
 ```
 
 - [산업 벨트 연구](产业带研究.md)
-- [3.4 인터페이스 검토](ui-review-3.4.md)
-
 이슈와 풀 요청을 환영합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요. 취약점은 [SECURITY.md](SECURITY.md)를 통해 비공개로 보고하세요. 이 프로젝트는 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)를 따릅니다.
 
 이 저장소에는 LICENSE 파일이 포함되지 않으며, 라이선스는 지정되지 않았습니다.

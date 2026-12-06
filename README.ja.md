@@ -21,8 +21,6 @@ npm start
 ```
 
 - [産業帯の研究](产业带研究.md)
-- [3.4 の UI レビュー](ui-review-3.4.md)
-
 Issue とプルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。脆弱性は [SECURITY.md](SECURITY.md) 経由で非公開に報告してください。本プロジェクトは [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) に従います。
 
 本リポジトリに LICENSE ファイルは含まれておらず、ライセンスは未指定です。

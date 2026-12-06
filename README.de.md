@@ -21,8 +21,6 @@ npm start
 ```
 
 - [Forschung zu Industrieclustern](产业带研究.md)
-- [UI-Prüfung 3.4](ui-review-3.4.md)
-
 Hinweise und Pull-Anfragen sind willkommen. Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Melden Sie Schwachstellen privat über [SECURITY.md](SECURITY.md). Dieses Projekt folgt [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 In diesem Repository ist keine LICENSE-Datei enthalten; die Lizenz ist unbestimmt.

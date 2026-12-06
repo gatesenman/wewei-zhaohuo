@@ -20,9 +20,7 @@ npm install
 npm start
 ```
 
-- [產業帶研究](產業帶研究.md)
-- [3.4 介面評審](ui-review-3.4.md)
-
+- [產業帶研究](产业带研究.md)
 歡迎通過 Issue 和 Pull Request 參與，詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。安全問題請按 [SECURITY.md](SECURITY.md) 私下報告。參與時請遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 本專案使用 MIT 授權條款。詳見 [LICENSE](LICENSE) 檔案。
