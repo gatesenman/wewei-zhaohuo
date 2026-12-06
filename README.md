@@ -21,8 +21,6 @@ npm start
 ```
 
 - [Industry-cluster research](产业带研究.md)
-- [3.4 UI review](ui-review-3.4.md)
-
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately via [SECURITY.md](SECURITY.md). This project follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 This project is licensed under the MIT license. See the [LICENSE](LICENSE) file for details.

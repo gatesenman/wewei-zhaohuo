@@ -21,8 +21,6 @@ npm start
 ```
 
 - [Estudo de agrupamentos industriais](产业带研究.md)
-- [Revisão da IU 3.4](ui-review-3.4.md)
-
 Problemas e pedidos de incorporação são bem-vindos. Ver [CONTRIBUTING.md](CONTRIBUTING.md). Reporte vulnerabilidades em privado através de [SECURITY.md](SECURITY.md). Este projeto segue [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 Não está incluído um ficheiro LICENSE neste repositório; a licença não está especificada.

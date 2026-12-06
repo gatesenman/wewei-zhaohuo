@@ -21,8 +21,6 @@ npm start
 ```
 
 - [产业带研究](产业带研究.md)
-- [3.4 界面评审](ui-review-3.4.md)
-
 欢迎通过 Issue 和 Pull Request 参与，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。参与时请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 本项目使用 MIT 许可证。详见 [LICENSE](LICENSE) 文件。
