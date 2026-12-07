@@ -4,10 +4,10 @@
 
 維維找貨 — 跨電商平臺一鍵找貨桌面工具
 
-**3.4.0** · 跨電商平臺一鍵找貨桌面工具：在多個採購與零售平臺上搜索貨源，登入態按平臺持久化。
+**3.4.0** · 跨電商平臺一鍵找貨桌面工具：在多個採購與零售平臺上搜尋貨源，登入態按平臺持久化。
 
 - 一鍵在多個電商平臺找貨、比對。
-- 新增平臺：編輯 `src/platforms.js`，補充搜索 URL、登入 Cookie 與能力矩陣。
+- 新增平臺：編輯 `src/platforms.js`，補充搜尋 URL、登入 Cookie 與能力矩陣。
 - 每個平臺獨立 `persist:<id>` 會話（淘寶 / 天貓 / 閒魚共享 `persist:taobao`），資料在 `%APPDATA%/維維找貨`。
 
 - Electron
@@ -39,14 +39,14 @@ npm start
 
 *商品對比（v3.3）*
 
-![設置：常規選項（v3.3）](docs/screenshots/04-settings-v3.3.png)
+![設定：常規選項（v3.3）](docs/screenshots/04-settings-v3.3.png)
 
-*設置：常規選項（v3.3）*
+*設定：常規選項（v3.3）*
 
 ## 功能特色
 
 - 一鍵在多個電商平臺找貨、比對。
-- 新增平臺：編輯 `src/platforms.js`，補充搜索 URL、登入 Cookie 與能力矩陣。
+- 新增平臺：編輯 `src/platforms.js`，補充搜尋 URL、登入 Cookie 與能力矩陣。
 - 每個平臺獨立 `persist:<id>` 會話（淘寶 / 天貓 / 閒魚共享 `persist:taobao`），資料在 `%APPDATA%/維維找貨`。
 
 ## 執行環境
